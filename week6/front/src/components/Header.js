@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
 
-export default function Header() {
+export default function Header({ userName }) {
   const router = useRouter();
   const handleLogout = () => {
     // Logout logic here
@@ -14,9 +14,12 @@ export default function Header() {
       <Link href="/">
         <Image src="/images/logo.png" alt="Vibely" width={80} height={80} />
       </Link>
-      <button type="button" className="mt-4 text-sm text-black hover:opacity-70" onClick={handleLogout}>
-        ログアウト
-      </button>
+      <div className="mt-4 text-right text-base text-black">
+        {userName && <p>Welcome, {userName}!</p>}
+        <button type="button" className="hover:opacity-70" onClick={handleLogout}>
+          ログアウト
+        </button>
+      </div>
     </header>
   );
 }

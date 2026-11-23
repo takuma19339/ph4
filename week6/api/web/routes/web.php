@@ -17,5 +17,5 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('youtube/channels/{id}/titles', 'Api\YoutubeController@getListByChannelId');
+
 
