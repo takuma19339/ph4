@@ -3,15 +3,24 @@ import { useState } from "react";
 export default function SearchForm() {
   // ↓ ここに state と handleSubmit を書く(あなたの担当部分)
 const [keyword, setKeyword] = useState("");
-
+const [maxResults, setMaxResults] = useState("3");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // ここに検索ロジックを追加
+    const searchResults = await fetch("http://localhost/api/search", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ keyword, maxResults })
+    });
+
+    console.log(keyword,maxResults,typeof maxResults)
+  };
   };        
 
   return (
-    <form className="mt-4">
+    <form onsubmit={handleSubmit} className="mt-4">
       <div className="mb-4 flex items-center">
         <label htmlFor="keyword" className="text-base text-black">
           Search Keyword:
@@ -36,7 +45,7 @@ const [keyword, setKeyword] = useState("");
           max={50}
           className="ml-2 w-48 rounded-md border border-gray-200 bg-white px-3 py-2 text-base text-black focus:outline-none focus:ring-2 focus:ring-[#2177ef]"
           value={maxResults}
-          onChange={(e) => setMaxResults(parseInt(e.target.value) || 5)}
+          onChange={(e) => setMaxResults(e.target.value)}
         />
       </div>
 
@@ -48,4 +57,3 @@ const [keyword, setKeyword] = useState("");
       </button>
     </form>
   );
-}
